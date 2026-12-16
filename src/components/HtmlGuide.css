@@ -1,0 +1,460 @@
+.hg {
+    padding: 120px 0 80px;
+}
+
+.hg-back {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 34px;
+    transition: 0.3s;
+}
+
+.hg-back:hover {
+    color: var(--orange);
+    border-color: var(--orange);
+}
+
+/* ---------- HERO ---------- */
+.hg-hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 50px;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+.hg-hero h1 {
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+}
+
+.hg-hero h1 span {
+    color: var(--orange);
+}
+
+.hg-lead {
+    color: var(--text-muted);
+    font-size: 16px;
+    max-width: 560px;
+}
+
+.hg-progress {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+}
+
+.hg-progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+}
+
+.hg-progress-top strong {
+    font-size: 36px;
+    color: var(--orange);
+}
+
+.hg-progress-top span {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.hg-bar {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.hg-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff7a00, #ffb300);
+    box-shadow: 0 0 10px var(--orange-glow);
+    transition: width 0.5s ease;
+}
+
+/* ---------- LAYOUT ---------- */
+.hg-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.hg-side {
+    position: sticky;
+    top: 100px;
+}
+
+.hg-search {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 16px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 14px;
+    transition: 0.3s;
+}
+
+.hg-search:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 12px var(--orange-glow);
+}
+
+.hg-cats {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.hg-cats button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.hg-cats button em {
+    font-style: normal;
+    font-size: 12px;
+    color: var(--orange);
+}
+
+.hg-cats button:hover {
+    background: var(--bg-card);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+/* ---------- CONTENT ---------- */
+.hg-cat {
+    scroll-margin-top: 100px;
+    margin-bottom: 10px;
+}
+
+.hg-cat-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 34px 0 18px;
+    padding-left: 14px;
+    border-left: 4px solid var(--orange);
+}
+
+.hg-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 18px;
+    transition: 0.3s;
+}
+
+.hg-card.done {
+    border-color: rgba(61, 220, 132, 0.45);
+}
+
+.hg-card-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.hg-card-head h3 {
+    font-size: 20px;
+}
+
+.hg-tag {
+    background: rgba(255, 149, 0, 0.12);
+    border: 1px solid rgba(255, 149, 0, 0.4);
+    color: var(--orange);
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 8px;
+}
+
+.hg-name {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.hg-learn {
+    margin-left: auto;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 7px 16px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.hg-learn:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+.hg-learn.on {
+    background: rgba(61, 220, 132, 0.12);
+    border-color: #3ddc84;
+    color: #3ddc84;
+}
+
+.hg-what {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+.hg-use {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.hg-use strong {
+    color: var(--orange);
+}
+
+/* code + result */
+.hg-demo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.hg-demo.single {
+    grid-template-columns: 1fr;
+}
+
+.hg-code,
+.hg-result {
+    background: #0a0d13;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.hg-code-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.hg-copy {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.hg-copy:hover {
+    color: var(--orange);
+    border-color: var(--orange);
+}
+
+.hg-code pre {
+    margin: 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #ffc107;
+}
+
+.hg-frame {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: #0b0e14;
+}
+
+.hg-tip {
+    margin-top: 14px;
+    background: rgba(255, 149, 0, 0.1);
+    border: 1px solid rgba(255, 149, 0, 0.35);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+}
+
+.hg-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.hg-two h4 {
+    color: var(--orange);
+    margin-bottom: 6px;
+}
+
+.hg-two p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+.hg-two code {
+    color: #ffc107;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+}
+
+.hg-end {
+    margin-top: 30px;
+}
+
+.hg-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 18px;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.hg-list li::marker {
+    color: var(--orange);
+    font-weight: 700;
+}
+
+.hg-empty {
+    color: var(--text-muted);
+    padding: 40px 0;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1000px) {
+    .hg-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hg-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hg-side {
+        position: static;
+    }
+
+    .hg-cats {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .hg-demo,
+    .hg-two {
+        grid-template-columns: 1fr;
+    }
+}
+
+.hg-codes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+/* Box model diagram */
+.bm {
+    max-width: 440px;
+    margin-top: 12px;
+    text-align: center;
+}
+
+.bm div {
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.bm span {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.bm-margin {
+    background: rgba(255, 149, 0, 0.15);
+    border: 1px dashed #ff9500;
+}
+
+.bm-margin>span {
+    color: #ff9500;
+}
+
+.bm-border {
+    background: rgba(255, 193, 7, 0.18);
+    border: 3px solid #ffc107;
+}
+
+.bm-border>span {
+    color: #ffc107;
+}
+
+.bm-padding {
+    background: rgba(61, 220, 132, 0.15);
+    border: 1px dashed #3ddc84;
+}
+
+.bm-padding>span {
+    color: #3ddc84;
+}
+
+.bm .bm-content {
+    background: #ff9500;
+    color: #000;
+    font-weight: 700;
+    padding: 14px;
+}
+
+@media (max-width: 560px) {
+    .hg-hero h1 {
+        font-size: 38px;
+    }
+
+    .hg-learn {
+        margin-left: 0;
+    }
+}

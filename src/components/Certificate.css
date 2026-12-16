@@ -1,0 +1,88 @@
+.cert {
+  padding: 40px 0 70px;
+  color: #fff;
+  text-align: center;
+}
+.cert h1 {
+  margin: 0 0 8px;
+}
+.cert-sub {
+  color: #9aa4b2;
+  margin: 0 0 24px;
+}
+.cert-canvas {
+  width: 100%;
+  max-width: 900px;
+  border-radius: 12px;
+  border: 1px solid #2a3140;
+  display: block;
+  margin: 0 auto 20px;
+}
+.cert-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 10px;
+  background: #ff9f0a;
+  color: #000;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.cert-list {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: left;
+}
+.cert-row {
+  display: block;
+  padding: 14px;
+  margin: 10px 0;
+  border: 1px solid #2a3140;
+  border-radius: 12px;
+  background: #111720;
+  color: #fff;
+  text-decoration: none;
+}
+.cert-row:hover {
+  border-color: #ff9f0a;
+}
+.cert-row-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.cert-track {
+  height: 8px;
+  background: #1b222c;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.cert-fill {
+  height: 100%;
+  background: #ff9f0a;
+  transition: width 0.3s;
+}
+.cert-fill.ok {
+  background: #2ecc71;
+}
+.cert-badge {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 900;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #111720;
+  border: 1px solid #ff9f0a;
+  color: #ff9f0a;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+.cert-badge.ready {
+  background: #ff9f0a;
+  color: #000;
+}

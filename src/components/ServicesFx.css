@@ -1,0 +1,416 @@
+/* =========================================================
+   Roadmap section effects.
+   These rules sit on top of Services.css and do not touch
+   the roadmap popup (.rm-*) in any way.
+   ========================================================= */
+
+.services {
+  position: relative;
+  overflow: hidden;
+}
+
+.services .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- background ---------- */
+.svc-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.svc-orb {
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  animation: svcOrb 16s ease-in-out infinite;
+}
+
+.svc-orb.o1 {
+  width: 340px;
+  height: 340px;
+  top: -80px;
+  left: -80px;
+  background: rgba(255, 149, 0, 0.15);
+}
+
+.svc-orb.o2 {
+  width: 320px;
+  height: 320px;
+  right: -70px;
+  top: 30%;
+  background: rgba(59, 158, 255, 0.12);
+  animation-delay: -6s;
+}
+
+.svc-orb.o3 {
+  width: 300px;
+  height: 300px;
+  left: 35%;
+  bottom: -130px;
+  background: rgba(183, 156, 255, 0.1);
+  animation-delay: -10s;
+}
+
+@keyframes svcOrb {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(34px, -28px);
+  }
+}
+
+/* ---------- scroll reveal ---------- */
+.services .reveal {
+  opacity: 0;
+}
+
+.services .reveal.in {
+  opacity: 1;
+  animation: svcIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s) backwards;
+}
+
+@keyframes svcIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- heading ---------- */
+.services-head h2 {
+  background: linear-gradient(
+    90deg,
+    #fff 0%,
+    #ffd27a 25%,
+    #fff 50%,
+    #ffd27a 75%,
+    #fff 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: svcShine 6s linear infinite;
+}
+
+@keyframes svcShine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* ---------- road strip above the cards ---------- */
+.services .road {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  height: 34px;
+  margin: 0 0 18px;
+  align-items: center;
+}
+
+.road-cell {
+  --c: #ff9500;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* dotted line from this node to the next one */
+.road-cell::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100% + 20px);
+  border-top: 2px dashed rgba(255, 255, 255, 0.16);
+}
+
+.road-cell:last-child::before {
+  display: none;
+}
+
+.road-node {
+  position: relative;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--c);
+  background: #0b0e14;
+  border: 2px solid color-mix(in srgb, var(--c) 55%, transparent);
+  animation: svcNode 9s ease-in-out infinite;
+  animation-delay: calc(var(--n) * 2.55s);
+}
+
+@keyframes svcNode {
+  0%,
+  12%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  4% {
+    transform: scale(1.3);
+    box-shadow: 0 0 18px 4px color-mix(in srgb, var(--c) 60%, transparent);
+  }
+}
+
+/* the glowing dot that travels along the road */
+.road-dot {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 12.5%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #ffb347;
+  box-shadow: 0 0 14px 4px rgba(255, 149, 0, 0.7);
+  opacity: 0;
+  animation: svcTravel 9s linear infinite;
+}
+
+@keyframes svcTravel {
+  0% {
+    left: 12.5%;
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  89% {
+    left: 87.5%;
+    opacity: 1;
+  }
+  94% {
+    left: 87.5%;
+    opacity: 0;
+  }
+  100% {
+    left: 12.5%;
+    opacity: 0;
+  }
+}
+
+/* ---------- cards ---------- */
+.services .services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.services .service-card {
+  --c: #ff9500;
+  --mx: 50%;
+  --my: 0%;
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 26px 24px 24px;
+  border-radius: 16px;
+  background: var(--bg-card, #111720);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition:
+    transform 0.25s ease-out,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+/* the old corner glow is replaced by a coloured one */
+.services .service-card::before,
+.services .service-card::after {
+  display: none;
+}
+
+.services .service-card:hover,
+.services .service-card:focus-visible {
+  outline: none;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry))
+    translateY(-8px);
+  border-color: color-mix(in srgb, var(--c) 60%, transparent);
+  box-shadow: 0 18px 38px color-mix(in srgb, var(--c) 20%, transparent);
+}
+
+/* decorative layers inside every card */
+.svc-glow {
+  position: absolute;
+  top: -50px;
+  left: -50px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(
+    color-mix(in srgb, var(--c) 30%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.svc-spot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    220px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--c) 20%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.service-card:hover .svc-spot {
+  opacity: 1;
+}
+
+.svc-line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--c);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s ease;
+  pointer-events: none;
+}
+
+.service-card:hover .svc-line {
+  transform: scaleX(1);
+}
+
+/* real content stays above the decorative layers */
+.service-card > *:not(.svc-glow):not(.svc-spot):not(.svc-line):not(.svc-num) {
+  position: relative;
+  z-index: 1;
+}
+
+.svc-num {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  right: 18px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: color-mix(in srgb, var(--c) 60%, transparent);
+}
+
+/* icon */
+.services .service-icon {
+  width: 52px;
+  height: 52px;
+  padding: 11px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.4, 1);
+}
+
+.services .service-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.service-card:hover .service-icon {
+  transform: translateY(-4px) rotate(-8deg) scale(1.1);
+}
+
+/* technology chips */
+.svc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: auto 0 16px;
+  padding-top: 14px;
+}
+
+.svc-chips span {
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 28%, transparent);
+}
+
+/* "VIEW ROADMAP" link text */
+.services .learn-more {
+  color: var(--c);
+}
+
+.services .learn-more span {
+  display: inline-block;
+  transition: transform 0.3s;
+}
+
+.service-card:hover .learn-more span {
+  transform: translateX(7px);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1000px) {
+  .services .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .services .road {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .services .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* respect people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .services .reveal {
+    opacity: 1;
+  }
+
+  .services *,
+  .services *::before,
+  .services *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .road-dot {
+    display: none;
+  }
+}

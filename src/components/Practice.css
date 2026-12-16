@@ -1,0 +1,145 @@
+.hg-status {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #9aa4c7;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.hg-status.on {
+  color: #38d39f;
+  border-color: #38d39f;
+  background: rgba(56, 211, 159, 0.1);
+}
+
+.pr {
+  margin-top: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b0e14;
+  border: 1px dashed rgba(255, 149, 0, 0.55);
+}
+.pr.pr-done {
+  border: 1px solid #38d39f;
+}
+.pr-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.05);
+}
+.pr-bar button {
+  padding: 3px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  color: #e6e8ee;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.pr-body {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+}
+.pr-prompt {
+  color: #ff9500;
+  font:
+    14px/1.6 Consolas,
+    monospace;
+  user-select: none;
+}
+.pr-body textarea {
+  flex: 1;
+  min-height: 110px;
+  resize: vertical;
+  padding: 0;
+  color: #ffd28a;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font:
+    14px/1.6 Consolas,
+    monospace;
+}
+.pr-body textarea::placeholder {
+  color: #6b7488;
+}
+.pr-meter {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.pr-meter span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ff9500, #ffd28a);
+  transition: width 0.25s ease;
+}
+.pr-done .pr-meter span {
+  background: #38d39f;
+}
+.pr-msg {
+  margin: 0;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  color: #9aa4c7;
+}
+.pr-done .pr-msg {
+  color: #38d39f;
+}
+.pr2-track {
+  height: 8px;
+  background: #1b222c;
+  margin-top: 2px;
+}
+.pr2-fill {
+  height: 100%;
+  background: #ff9f0a;
+  transition: width 0.2s;
+}
+.pr2-fill.err {
+  background: #ff6b6b;
+}
+.pr2-fill.done {
+  background: #2ecc71;
+}
+.pr2-term {
+  background: #06090d;
+  padding: 10px 14px;
+  font:
+    12.5px/1.7 Consolas,
+    monospace;
+  color: #7a8696;
+  border-top: 1px solid #1b222c;
+}
+.pr2-line.run {
+  color: #ff9f0a;
+}
+.pr2-line.err {
+  color: #ff6b6b;
+}
+.pr2-line.done {
+  color: #2ecc71;
+}
+.pr2-out {
+  padding: 10px 14px 14px;
+  border-top: 1px solid #1b222c;
+}
+.pr2-out-title {
+  font:
+    12px Consolas,
+    monospace;
+  color: #2ecc71;
+  margin-bottom: 8px;
+}
+.pr2-pre {
+  margin: 0;
+  color: #3ddc84;
+  font:
+    13px/1.7 Consolas,
+    monospace;
+  white-space: pre-wrap;
+}
