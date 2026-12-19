@@ -15,7 +15,9 @@ export async function api(path, options = {}) {
   const data = await res.json().catch(() => ({}));
 
   if (!res.ok) {
-    throw new Error(data.error || "Request nahi ho saki.");
+    throw new Error(
+      data.error || "Unable to process your request. Please try again.",
+    );
   }
 
   return data;
