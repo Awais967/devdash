@@ -7,21 +7,71 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const mongoose = require("mongoose");
 
-const PORT = process.env.PORT || 5000;
-const SECRET =
-  process.env.JWT_SECRET || "live-karne-se-pehle-yeh-secret-badal-dein";
-
+const SECRET = process.env.JWT_SECRET;
 const MONGO_URL = process.env.MONGO_URL;
-
-if (!MONGO_URL) {
-  console.error("MONGO_URL nahi mila. server/.env check karein.");
-  process.exit(1);
-}
 
 const app = express();
 
-app.use(cors());
+// ========== CORS ==========
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  ...(process.env.FRONTEND_URL || "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+];
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error("Origin is not allowed by CORS."));
+    },
+  }),
+);
+
 app.use(express.json({ limit: "100kb" }));
+
+// ========== MONGODB CONNECTION ==========
+
+let mongoPromise;
+
+async function connectDB() {
+  if (mongoose.connection.readyState === 1) return;
+
+  if (!MONGO_URL) {
+    throw new Error("MONGO_URL environment variable is missing.");
+  }
+
+  if (!mongoPromise) {
+    mongoPromise = mongoose
+      .connect(MONGO_URL, {
+        dbName: "devdash",
+        serverSelectionTimeoutMS: 10000,
+      })
+      .catch((error) => {
+        mongoPromise = null;
+        throw error;
+      });
+  }
+
+  await mongoPromise;
+}
+
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error("MongoDB Connection Error:", error.message);
+    res.status(503).json({
+      error: "Database is temporarily unavailable. Please try again.",
+    });
+  }
+});
 
 // ========== DATABASE MODELS ==========
 
@@ -93,8 +143,15 @@ const Message = mongoose.model(
 
 const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
-const makeToken = (u) =>
-  jwt.sign({ id: String(u._id), role: u.role }, SECRET, { expiresIn: "7d" });
+const makeToken = (u) => {
+  if (!SECRET) {
+    throw new Error("JWT_SECRET environment variable is missing.");
+  }
+
+  return jwt.sign({ id: String(u._id), role: u.role }, SECRET, {
+    expiresIn: "7d",
+  });
+};
 
 const pub = (u) => ({
   id: String(u._id),
@@ -122,7 +179,13 @@ function auth(req, res, next) {
 
   if (!token) {
     return res.status(401).json({
-      error: "please login id.",
+      error: "Please log in.",
+    });
+  }
+
+  if (!SECRET) {
+    return res.status(500).json({
+      error: "Server authentication is not configured.",
     });
   }
 
@@ -131,7 +194,7 @@ function auth(req, res, next) {
     next();
   } catch {
     res.status(401).json({
-      error: "Session removed, log in again.",
+      error: "Your session has expired. Please log in again.",
     });
   }
 }
@@ -152,34 +215,32 @@ app.post(
   "/api/auth/signup",
   wrap(async (req, res) => {
     const name = String(req.body?.name || "").trim();
-
     const email = String(req.body?.email || "")
       .trim()
       .toLowerCase();
-
     const password = String(req.body?.password || "");
 
     if (name.length < 2) {
       return res.status(400).json({
-        error: "Name is at least 2 characters minimum.",
+        error: "Name must be at least 2 characters long.",
       });
     }
 
     if (!emailOk(email)) {
       return res.status(400).json({
-        error: "write correct enail.",
+        error: "Please enter a valid email address.",
       });
     }
 
     if (password.length < 8) {
       return res.status(400).json({
-        error: "Password at least 8 characters minimum.",
+        error: "Password must be at least 8 characters long.",
       });
     }
 
     if (await User.findOne({ email })) {
       return res.status(409).json({
-        error: "this email is all ready registered.",
+        error: "This email address is already registered.",
       });
     }
 
@@ -204,12 +265,11 @@ app.post(
     const email = String(req.body?.email || "")
       .trim()
       .toLowerCase();
-
     const password = String(req.body?.password || "");
 
     if (!email || !password) {
       return res.status(400).json({
-        error: "write email or password.",
+        error: "Please enter your email and password.",
       });
     }
 
@@ -217,7 +277,7 @@ app.post(
 
     if (!user || !(await bcrypt.compare(password, user.password))) {
       return res.status(401).json({
-        error: "Email or password is wrong.",
+        error: "The email or password is incorrect.",
       });
     }
 
@@ -240,7 +300,7 @@ app.get(
 
     if (!user) {
       return res.status(404).json({
-        error: "User nahi mila.",
+        error: "User not found.",
       });
     }
 
@@ -266,8 +326,8 @@ app.get(
 
     const byTopic = {};
 
-    items.forEach((i) => {
-      byTopic[i.topic] = (byTopic[i.topic] || 0) + 1;
+    items.forEach((item) => {
+      byTopic[item.topic] = (byTopic[item.topic] || 0) + 1;
     });
 
     res.json({
@@ -287,13 +347,19 @@ app.post(
 
     if (!topic || !lesson) {
       return res.status(400).json({
-        error: "Topic aur lesson zaroori hain.",
+        error: "Topic and lesson are required.",
       });
     }
 
     await Progress.updateOne(
       { user: req.user.id, topic, lesson },
-      { $setOnInsert: { user: req.user.id, topic, lesson } },
+      {
+        $setOnInsert: {
+          user: req.user.id,
+          topic,
+          lesson,
+        },
+      },
       { upsert: true },
     );
 
@@ -338,7 +404,7 @@ app.post(
 
     if (!title) {
       return res.status(400).json({
-        error: "Note ka title likhein.",
+        error: "Please enter a note title.",
       });
     }
 
@@ -361,13 +427,13 @@ app.put(
 
     if (!title) {
       return res.status(400).json({
-        error: "Note ka title likhein.",
+        error: "Please enter a note title.",
       });
     }
 
     if (!mongoose.isValidObjectId(req.params.id)) {
       return res.status(404).json({
-        error: "Note nahi mila.",
+        error: "Note not found.",
       });
     }
 
@@ -379,7 +445,7 @@ app.put(
 
     if (!note) {
       return res.status(404).json({
-        error: "Note nahi mila.",
+        error: "Note not found.",
       });
     }
 
@@ -413,7 +479,7 @@ app.post(
 
     if (!name || !emailOk(email) || message.length < 5) {
       return res.status(400).json({
-        error: "Name, or email and message is incorrect.",
+        error: "Please provide a valid name, email address, and message.",
       });
     }
 
@@ -427,43 +493,34 @@ app.post(
   }),
 );
 
-// ========== 404 & ERROR HANDLING ==========
+// ========== ROOT & ERROR HANDLING ==========
+
+app.get("/", (req, res) => {
+  res.json({
+    ok: true,
+    message: "DevDash API is running.",
+  });
+});
 
 app.use((req, res) => {
   res.status(404).json({
-    error: "Yeh address maujood nahi.",
+    error: "The requested API endpoint was not found.",
   });
 });
 
 app.use((err, req, res, next) => {
   console.error(err);
 
+  if (res.headersSent) {
+    return next(err);
+  }
+
   res.status(500).json({
-    error: "Server mein masla aaya.",
+    error: "An unexpected server error occurred.",
   });
 });
 
-// ========== MONGODB CONNECTION ==========
+// ========== VERCEL EXPORT ==========
+// Do not use app.listen() or startServer() here.
 
-async function startServer() {
-  try {
-    await mongoose.connect(MONGO_URL, {
-      dbName: "devdash",
-    });
-
-    console.log("--------------------------------");
-    console.log("MongoDB Connected Successfully!");
-    console.log("Database Name:", mongoose.connection.name);
-    console.log("Database Status: Connected");
-    console.log("--------------------------------");
-
-    app.listen(PORT, () => {
-      console.log("Backend is running: http://localhost:" + PORT);
-    });
-  } catch (err) {
-    console.error("MongoDB Connection Error:", err.message);
-    process.exit(1);
-  }
-}
-
-startServer();
+module.exports = app;
